@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat UI (Frontend Only)</title>
+<style>
+body{margin:0;background:#0b1222;color:#e5e7eb;font-family:Inter,system-ui,Arial,sans-serif}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+header,footer{background:#111827;border-bottom:1px solid #1f2937;padding:10px 16px}
+footer{border-top:1px solid #1f2937;border-bottom:none}
+.messages{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:70%;padding:10px 14px;border-radius:14px;border:1px solid #1f2937}
+.me{align-self:flex-end;background:#1e3a8a}
+.bot{align-self:flex-start;background:#0a0f1c}
+.meta{font-size:12px;color:#94a3b8;margin-top:4px}
+.row{display:flex;gap:8px}
+input{flex:1;padding:12px;border-radius:12px;border:1px solid #1f2937;background:#0b1222;color:#e5e7eb}
+button{all:unset;background:#3b82f6;padding:10px 16px;border-radius:12px;cursor:pointer}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+  <header><strong>Chat (Mock Realtime)</strong></header>
+  <div id="messages" class="messages"></div>
+  <footer>
+    <form id="form" class="row">
+      <input id="input" placeholder="Type a message..." autocomplete="off"/>
+      <button type="submit">Send</button>
+    </form>
+  </footer>
+</div>
+<script>
+const messages=document.getElementById('messages');
+const form=document.getElementById('form');
+const input=document.getElementById('input');
+function addMessage(text,who='me'){
+  const wrap=document.createElement('div');
+  const bubble=document.createElement('div');bubble.className='bubble '+(who==='me'?'me':'bot');bubble.textContent=text;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=(who==='me'?'You':'Other')+' · '+new Date().toLocaleTimeString();
+  wrap.appendChild(bubble);wrap.appendChild(meta);wrap.style.alignSelf=who==='me'?'flex-end':'flex-start';messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight;
+}
+function botReply(){
+  const replies=['Got it! 👍','Tell me more…','Sounds good.','Interesting!','I\'m here.'];
+  setTimeout(()=>addMessage(replies[Math.floor(Math.random()*replies.length)],'bot'),700);
+}
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const txt=input.value.trim();if(!txt)return;addMessage(txt,'me');input.value='';botReply();
+});
+addMessage('Welcome! This simulates realtime chat on the frontend.','bot');
+</script>
+</body></html>
